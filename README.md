@@ -105,9 +105,8 @@ where:
 
 
 Total heat transfer from load to coolant:
-$$
-Q = q_h A (T_s - T)
-$$
+
+$$Q = q_h A (T_s - T)$$
 
 where:
 - $Q$ = Total heat transfer rate (W)
@@ -151,13 +150,7 @@ Where:
 
 Now if we want to model the temparature rate if energy storage in the load (inverter and dc-dc),we could say at a high level:
 
-$$
-\text{Rate of energy accumulation at inverter}
-=
-\text{Rate of energy generated}
--
-\text{Rate of cooling}
-$$
+$$\text{Rate of energy accumulation at inverter} = \text{Rate of energy generated} - \text{Rate of cooling}$$
 
 
 $$
@@ -198,22 +191,19 @@ $$
 
 ### Simplified Energy Balance Equations
 
-$$
-T_{\text{inv,new}} = T_{\text{inv,old}} + \left( Q_{\text{inv}} - Q_{\text{inv}\rightarrow\text{coolant}} \right)\Delta t
-$$
+$$T_{\text{inv,new}} = T_{\text{inv,old}} + \left( Q_{\text{inv}} - Q_{\text{inv}\rightarrow\text{coolant}} \right)\Delta t$$
 
-$$
-T_{\text{coolant,new}} = T_{\text{coolant,old}} + \left( Q_{\text{inv}\rightarrow\text{coolant}} - Q_{\text{coolant}\rightarrow\text{rad}} \right)\Delta t
-$$
+$$T_{\text{coolant,new}} = T_{\text{coolant,old}} + \left( Q_{\text{inv}\rightarrow\text{coolant}} - Q_{\text{coolant}\rightarrow\text{rad}} \right)\Delta t$$
 
+$$Q_{\text{inv}} = \frac{Q_{\text{generated}}}{m_{\text{inv}} C_{p,\text{inv}}}$$
 
-$$\text{Q\_inv} = \frac{Q_{\text{generated}}}{m_{\text{inv}} C_{p,\text{inv}}}$$
+Let's say it's a $150\text{ kW}$ inverter operating at 95% efficiency. That means 5% is lost as heat:
 
-Let's say it's a $150\text{ kW}$ inverter operating at 95% efficiency. That means 5% is lost as heat:$$Q_{\text{generated}} = 150,000\text{ W} \times 0.05 = 7500\text{ W}$$
+$$Q_{\text{generated}} = 150,000\text{ W} \times 0.05 = 7500\text{ W}$$
 
 Let's say the aluminum cold plate and power modules weigh about $2\text{ kg}$ ($m_{\text{inv}}$). Aluminum has a specific heat ($C_{p,\text{inv}}$) of $900\text{ J/kg}\cdot\text{K}$
 
-So, $$\text{Q\_inv} = \frac{7500\text{ Joules/second}}{2\text{ kg} \times 900\text{ Joules/kg}\cdot\text{K}} = \frac{7500}{1800} \approx \mathbf{4.17\text{ }^\circ\text{C/s}}$$
+So, $$Q_{\text{inv}} = \frac{7500\text{ Joules/second}}{2\text{ kg} \times 900\text{ Joules/kg}\cdot\text{K}} = \frac{7500}{1800} \approx \mathbf{4.17\text{ }^\circ\text{C/s}}$$
 
 Now to get $Q_{\text{inv}\rightarrow\text{coolant}}$ we can use the table from the book [1 - table 1.1]. a typical forced convection heat transfer coefficient ($q_h$) ranges from $100\text{ W/m}^2\cdot\text{K}$ (at low flow) to $20,000\text{ W/m}^2\cdot\text{K}$. Lets assume we are somewhere in the middle, so at minimum pump speed, we are at $1000\text{ W/m}^2\cdot\text{K}$ and at maximum pump speed we are at $4600\text{ W/m}^2\cdot\text{K}$. And let's assume surface area $A_{\text{inv}}$ is $0.04\text{ m}^2$ 
 
@@ -237,29 +227,29 @@ $$
 
 Maximum added range:
 
-$$
-\frac{184 - 40}{1800}
-=
-\frac{144}{1800}
-\approx 0.08\ \text{s}^{-1}
-$$
+$$\frac{184 - 40}{1800} = \frac{144}{1800}\approx 0.08\ \text{s}^{-1}$$
 
 Now to get $Q_{\text{coolant}\rightarrow\text{ambient}}$ we can use the charts shown in [2]. Lets assume $50\text{ W/m}^2\cdot\text{K}$ at low fan speed and with fan at high speed [3] $168\text{ W/m}^2\cdot\text{K}$. If area is $1.5\text{ m}^2$
 
 Without fan working:
-$$
-q_h A_r = 50 \times 1.5 = 75\ \text{W/K}
-$$
+
+$$q_h A_r = 50 \times 1.5 = 75\ \text{W/K}$$
+
 At high fan speed:
-$$
-q_h A_r = 168 \times 1.5 = 252\ \text{W/K}
-$$
+
+$$q_h A_r = 168 \times 1.5 = 252\ \text{W/K}$$
 
 A standard 50/50 mixture of automotive antifreeze (ethylene glycol) and water has a specific heat capacity of approximately $3500\text{ J/kg}\cdot\text{K}$. if we have about $2kg$ of fluid,
 
-Minimum/Baseline Cooling Rate (Fan Off / Natural Airflow):$$\text{q\_h\_rad}_{\text{min}} = \frac{75\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.0107\text{ s}^{-1}}$$
+Minimum/Baseline Cooling Rate (Fan Off / Natural Airflow):
 
-Maximum Cooling Rate (Fan at 100%):$$\mathtt{q\_h\_rad}_{\text{max}} = \frac{252\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.036\text{ s}^{-1}}$$ The difference between max and min performance is $0.036 - 0.0107 = \mathbf{0.0253\text{ s}^{-1}}$
+$$q_{h,\text{rad,min}} = \frac{75\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.0107\text{ s}^{-1}}$$
+
+Maximum Cooling Rate (Fan at 100%):
+
+$$q_{h,\text{rad,max}} = \frac{252\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.036\text{ s}^{-1}}$$ 
+
+The difference between max and min performance is $0.036 - 0.0107 = \mathbf{0.0253\text{ s}^{-1}}$
 
 These values are used in the step() function in main.c
 
@@ -295,7 +285,7 @@ Going back to the values of the previous section, I test with the following chan
 
 Let's go with a modest $100\text{ kW}$ inverter operating at 97% efficiency. That brings previous calculation down to- 
 
-$$\text{Q\_inv} \approx \mathbf{1.67\text{ }^\circ\text{C/s}}$$
+$$Q_{\text{inv}} \approx \mathbf{1.67\text{ }^\circ\text{C/s}}$$
 
 We can also use another material than aluminum that has higher specific heat capacity to lower this value even further.
 
@@ -311,31 +301,19 @@ For $Q_{\text{inv}\rightarrow\text{coolant}}$, we took heat transfer coefficient
 
 At minimum flow:
 
-$$
-q_h A = 1000 \times 0.04 = 40\ \text{W/K}
-$$
-$$
-\frac{40\ \text{W/K}}{1800\ \text{J/K}}
-\approx 0.022\ \text{s}^{-1}
-$$
+$$q_h A = 1000 \times 0.04 = 40\ \text{W/K}$$
+
+$$\frac{40\ \text{W/K}}{1800\ \text{J/K}}\approx 0.022\ \text{s}^{-1}$$
 
 At maximum flow:
 
-$$
-q_h A = 8000 \times 0.04 = 320\ \text{W/K}
-$$
+$$q_h A = 8000 \times 0.04 = 320\ \text{W/K}$$
 
 
 
 Maximum added range:
 
-$$
-\frac{320 - 40}{1800}
-=
-\frac{280}{1800}
-\approx 0.156\ \text{s}^{-1}
-$$
-
+$$\frac{320 - 40}{1800}=\frac{280}{1800}\approx 0.156\ \text{s}^{-1}$$
 
 Plugging these back into the code: - 
 
@@ -347,19 +325,24 @@ Plugging these back into the code: -
 For $Q_{\text{coolant}\rightarrow\text{ambient}}$ we assumed $50\text{ W/m}^2\cdot\text{K}$ at low fan speed / off and $168\text{ W/m}^2\cdot\text{K}$ with fan at high speed. Let's assume that we have found a much better radiator fan-combo that provides $350\text{ W/m}^2\cdot\text{K}$ at max fan speed
 
 Without fan working:
-$$
-q_h A_r = 50 \times 1.5 = 75\ \text{W/K}
-$$
+
+$$q_h A_r = 50 \times 1.5 = 75\ \text{W/K}$$
+
 At high fan speed:
-$$
-q_h A_r = 350 \times 1.5 = 525\ \text{W/K}
-$$
+
+$$q_h A_r = 350 \times 1.5 = 525\ \text{W/K}$$
 
 Instead of the standard 50/50 mixture of automotive antifreeze, we can also look for a better coolant. But sticking to the original coolant for now. 
 
-Minimum/Baseline Cooling Rate (Fan Off / Natural Airflow):$$\text{q\_h\_rad}_{\text{min}} = \frac{75\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.0107\text{ s}^{-1}}$$
+Minimum/Baseline Cooling Rate (Fan Off / Natural Airflow):
 
-Maximum Cooling Rate (Fan at 100%):$$\mathtt{q\_h\_rad}_{\text{max}} = \frac{525\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.075\text{ s}^{-1}}$$ The difference between max and min performance is $0.075 - 0.0107 = \mathbf{0.0643\text{ s}^{-1}}$
+$$q_{h,\text{rad,min}} = \frac{75\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.0107\text{ s}^{-1}}$$
+
+Maximum Cooling Rate (Fan at 100%):
+
+$$q_{h,\text{rad,max}} = \frac{525\text{ W/K}}{7000\text{ J/K}} \approx \mathbf{0.075\text{ s}^{-1}}$$ 
+
+The difference between max and min performance is $0.075 - 0.0107 = \mathbf{0.0643\text{ s}^{-1}}$
 
 Upon testing the system for a longer time by removing any fault injection, we can see that the system can hold a steady temperature (although pump and fan are very maxed out). 
 
