@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+*.o
+*.obj
+*.exe
+*.out
+
+# CMake fetched dependencies (For GTEST later)
+_deps/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+
+
+!dist/
+!dist/*.exe
